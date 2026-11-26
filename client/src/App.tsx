@@ -1,13 +1,29 @@
-import { Button } from './components/ui/button'
-import './styles/globals.css'
+import {
+  Navigate,
+  Route,
+  Routes,
+} from "react-router";
 
-function App() {
+import LoginPage from "@/pages/login/page";
+import DashboardPage from "@/pages/dashboard/page";
+import NotFoundPage from "@/pages/not-found-page";
+import DashboardLayout from "@/layouts/dashboard-layout";
 
+export default function App() {
   return (
-    <main className='w-full h-screen flex items-center justify-center'>
-      <Button className='py-4'>hello</Button>
-    </main>
-  )
-}
+    <Routes>
+      <Route
+        path="/"
+        element={<Navigate to="/login" replace />}
+      />
 
-export default App
+      <Route path="/login" element={<LoginPage />} />
+
+      <Route path="/dashboard" element={<DashboardLayout />}>
+        <Route index element={<DashboardPage />} />
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+  );
+}

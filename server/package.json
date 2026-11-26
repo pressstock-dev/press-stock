@@ -2,8 +2,17 @@
   "name": "press-stock-server",
   "version": "0.1.0",
   "private": true,
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "prisma generate && tsc -p tsconfig.json",
+    "start": "node dist/server.js",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:studio": "prisma studio",
+    "db:seed": "tsx prisma/seed-user.ts"
+  },
   "dependencies": {
-    "@anasnejmi/press-stock-contracts": "^0.1.0",
+    "@anasnejmi/press-stock-contracts": "^0.1.3",
     "@prisma/adapter-pg": "^7.10.0",
     "@prisma/client": "^7.10.0",
     "bcrypt": "^6.0.0",
@@ -12,6 +21,7 @@
     "date-fns": "^4.4.0",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
     "helmet": "^8.3.0",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
@@ -23,7 +33,7 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "prisma": "^7.10.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3"

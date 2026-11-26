@@ -10,11 +10,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@anasnejmi/press-stock-contracts": "^0.1.0",
+    "@anasnejmi/press-stock-contracts": "^0.1.3",
     "@base-ui/react": "^1.9.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
     "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
     "@fontsource-variable/merriweather": "^5.3.0",
+    "@hookform/resolvers": "^7.0.9",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/charts": "^1.5.0",
     "@tanstack/react-query": "^5.108.4",
@@ -26,8 +29,10 @@
     "next-themes": "^0.4.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-hook-form": "^7.92.0",
     "react-router": "^8.5.2",
     "shadcn": "^4.23.0",
+    "sonner": "^2.0.8",
     "tailwindcss": "^4.3.5",
     "tw-animate-css": "^1.4.0",
     "zod": "^4.6.7"
