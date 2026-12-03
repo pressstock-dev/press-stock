@@ -1,156 +1,404 @@
+
 import { useEffect } from "react";
-import { useForm } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  CreateStockItemRequestSchema,
+  type CreateStockItemFormInput,
+  type CreateStockItemRequest,
+} from "@anasnejmi/press-stock-contracts";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
-import { stockItemFormSchema, type StockItemFormValues } from "../schemas";
-import type { StockEmployee } from "../types";
+import {
+  NO_CATEGORY_VALUE,
+  OTHER_CATEGORY_VALUE,
+  stockCategoryOptions,
+} from "../category-options";
 
-type StockItemFormDialogProps = {
+interface StockItemFormDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  employees: StockEmployee[];
-  onSubmit: (values: StockItemFormValues) => void;
-};
+  onSubmit: (values: CreateStockItemRequest) => Promise<void> | void;
+  isSubmitting?: boolean;
+}
 
-const defaultValues: StockItemFormValues = {
+const defaultValues: CreateStockItemFormInput = {
   reference: "",
   title: "",
-  category: "Jeux de lettres",
-  quantity: 1,
-  employeeId: "",
+  category: "",
+  initialQuantity: 1,
 };
 
 export function StockItemFormDialog({
   open,
   onOpenChange,
-  employees,
   onSubmit,
+  isSubmitting = false,
 }: StockItemFormDialogProps) {
-  const form = useForm<StockItemFormValues>({
-    resolver: zodResolver(stockItemFormSchema),
+  const {
+    control,
+    register,
+    handleSubmit,
+    reset,
+    setValue,
+    setError,
+    clearErrors,
+    formState: { errors, isSubmitting: isFormSubmitting },
+  } = useForm<CreateStockItemFormInput, unknown, CreateStockItemRequest>({
+    resolver: zodResolver(CreateStockItemRequestSchema),
     defaultValues,
   });
 
+  const category = useWatch({ control, name: "category" }) ?? "";
+  const isBusy = isSubmitting || isFormSubmitting;
+
+  const isKnownCategory = stockCategoryOptions.some(
+    (option) => option.value === category,
+  );
+
+  const isCustomCategory =
+    category === OTHER_CATEGORY_VALUE ||
+    (category.length > 0 && !isKnownCategory);
+
+  const selectedCategory = isCustomCategory
+    ? OTHER_CATEGORY_VALUE
+    : category || NO_CATEGORY_VALUE;
+
+  // Base UI SelectValue renders its children as the selected display text.
+  // Never expose internal sentinels or category codes in the closed trigger.
+  const selectedCategoryLabel =
+    selectedCategory === NO_CATEGORY_VALUE
+      ? "Sans catégorie"
+      : selectedCategory === OTHER_CATEGORY_VALUE
+        ? "Autre — saisir une catégorie"
+        : stockCategoryOptions.find(
+            (option) => option.value === selectedCategory,
+          )?.label ?? "Choisir une catégorie";
+
+  // Reset form values when the dialog opens.
   useEffect(() => {
-    if (open) form.reset(defaultValues);
-  }, [open, form]);
+    if (open) {
+      reset(defaultValues);
+    }
+  }, [open, reset]);
 
-  function handleOpenChange(nextOpen: boolean) {
-    if (!nextOpen) form.reset(defaultValues);
-    onOpenChange(nextOpen);
+  function handleCategoryChange(value: string | null) {
+    const nextValue = value ?? NO_CATEGORY_VALUE;
+
+    clearErrors("category");
+
+    if (nextValue === OTHER_CATEGORY_VALUE) {
+      // Internal marker keeps the custom input visible.
+      setValue("category", OTHER_CATEGORY_VALUE, {
+        shouldDirty: true,
+        shouldValidate: false,
+      });
+      return;
+    }
+
+    setValue(
+      "category",
+      nextValue === NO_CATEGORY_VALUE ? "" : nextValue,
+      {
+        shouldDirty: true,
+        shouldValidate: true,
+      },
+    );
   }
 
-  function handleSubmit(values: StockItemFormValues) {
-    onSubmit(values);
-    form.reset(defaultValues);
-  }
+  async function submit(values: CreateStockItemRequest) {
+    const rawCategory = values.category?.trim() ?? "";
 
-  const errors = form.formState.errors;
+    const isCustomEntry =
+      rawCategory === OTHER_CATEGORY_VALUE ||
+      (rawCategory.length > 0 &&
+        !stockCategoryOptions.some(
+          (option) => option.value === rawCategory,
+        ));
+
+    if (isCustomEntry && !rawCategory) {
+      setError("category", {
+        type: "manual",
+        message: "Saisissez une catégorie personnalisée.",
+      });
+      return;
+    }
+
+    if (rawCategory === OTHER_CATEGORY_VALUE) {
+      setError("category", {
+        type: "manual",
+        message: "Saisissez une catégorie personnalisée.",
+      });
+      return;
+    }
+
+    await onSubmit({
+      ...values,
+      reference: values.reference.trim(),
+      title: values.title.trim(),
+      category: rawCategory,
+    });
+  }
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-h-[90dvh] overflow-y-auto sm:max-w-lg">
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="max-h-[90vh] overflow-y-auto sm:max-w-[520px]">
         <DialogHeader>
           <DialogTitle>Ajouter un article</DialogTitle>
           <DialogDescription>
-            Renseignez la référence, les informations de l'article et la quantité mise en réserve.
+            Créez une référence et indiquez la quantité actuellement
+            disponible dans la réserve.
           </DialogDescription>
         </DialogHeader>
 
-        <form id="stock-item-form" onSubmit={form.handleSubmit(handleSubmit)} noValidate className="space-y-4">
+        <form onSubmit={handleSubmit(submit)} className="space-y-5">
+          {/* Reference */}
           <div className="space-y-2">
-            <Label htmlFor="stock-reference">Référence / code-barres</Label>
+            <label htmlFor="stock-reference" className="text-sm font-medium">
+              Référence <span className="text-destructive">*</span>
+            </label>
+
             <Input
               id="stock-reference"
-              placeholder="Saisir ou scanner la référence"
+              autoFocus
               autoComplete="off"
-              {...form.register("reference")}
-              aria-invalid={!!errors.reference}
+              maxLength={64}
+              placeholder="Ex. PRESSE-001"
+              aria-invalid={Boolean(errors.reference)}
+              aria-describedby={
+                errors.reference ? "stock-reference-error" : undefined
+              }
+              {...register("reference")}
             />
-            {errors.reference && <p className="text-sm text-destructive">{errors.reference.message}</p>}
+
+            {errors.reference && (
+              <p
+                id="stock-reference-error"
+                className="text-sm text-destructive"
+                role="alert"
+              >
+                {errors.reference.message}
+              </p>
+            )}
+
+            <p className="text-xs text-muted-foreground">
+              64 caractères maximum. La référence doit être unique.
+            </p>
           </div>
 
+          {/* Title */}
           <div className="space-y-2">
-            <Label htmlFor="stock-title">Titre de l'article</Label>
+            <label htmlFor="stock-title" className="text-sm font-medium">
+              Titre <span className="text-destructive">*</span>
+            </label>
+
             <Input
               id="stock-title"
-              placeholder="Ex. Mots fléchés — Grand format"
-              {...form.register("title")}
-              aria-invalid={!!errors.title}
+              autoComplete="off"
+              maxLength={200}
+              placeholder="Nom de l'article ou de la publication"
+              aria-invalid={Boolean(errors.title)}
+              aria-describedby={
+                errors.title ? "stock-title-error" : undefined
+              }
+              {...register("title")}
             />
-            {errors.title && <p className="text-sm text-destructive">{errors.title.message}</p>}
-          </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="space-y-2">
-              <Label htmlFor="stock-category">Catégorie</Label>
-              <select
-                id="stock-category"
-                className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...form.register("category")}
+            {errors.title && (
+              <p
+                id="stock-title-error"
+                className="text-sm text-destructive"
+                role="alert"
               >
-                {[
-                  "Jeux de lettres",
-                  "Jeux de logique",
-                  "People",
-                  "Moto",
-                  "Sciences",
-                  "Histoire",
-                  "Bricolage",
-                  "Enfants",
-                  "Bien-être",
-                  "Autre",
-                ].map((category) => <option key={category} value={category}>{category}</option>)}
-              </select>
-              {errors.category && <p className="text-sm text-destructive">{errors.category.message}</p>}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="stock-quantity">Quantité</Label>
-              <Input
-                id="stock-quantity"
-                type="number"
-                inputMode="numeric"
-                min={1}
-                step={1}
-                {...form.register("quantity", { valueAsNumber: true })}
-                aria-invalid={!!errors.quantity}
-              />
-              {errors.quantity && <p className="text-sm text-destructive">{errors.quantity.message}</p>}
-            </div>
+                {errors.title.message}
+              </p>
+            )}
           </div>
 
+          {/* Category */}
           <div className="space-y-2">
-            <Label htmlFor="stock-created-by">Ajouté par</Label>
-            <select
-              id="stock-created-by"
-              className="h-10 w-full rounded-md border border-input bg-background px-3 text-sm shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              {...form.register("employeeId")}
+            <label
+              htmlFor="stock-category-select"
+              className="text-sm font-medium"
             >
-              <option value="">Sélectionner un employé</option>
-              {employees.map((employee) => (
-                <option key={employee.id} value={employee.id}>
-                  {[employee.firstName, employee.lastName].filter(Boolean).join(" ")}
-                </option>
-              ))}
-            </select>
-            {errors.employeeId && <p className="text-sm text-destructive">{errors.employeeId.message}</p>}
-          </div>
-        </form>
+              Catégorie{" "}
+              <span className="text-muted-foreground">(facultatif)</span>
+            </label>
 
-        <DialogFooter>
-          <Button type="button" variant="outline" onClick={() => handleOpenChange(false)}>
-            Annuler
-          </Button>
-          <Button type="submit" form="stock-item-form" disabled={form.formState.isSubmitting}>
-            Ajouter au stock
-          </Button>
-        </DialogFooter>
+            <p className="text-xs text-muted-foreground">
+              Choisissez une catégorie connue ou sélectionnez « Autre »
+              pour saisir une valeur.
+            </p>
+
+            <Select
+              value={selectedCategory}
+              onValueChange={handleCategoryChange}
+
+            >
+              <SelectTrigger
+                id="stock-category-select"
+                aria-invalid={Boolean(errors.category)}
+                className='w-64'
+              >
+                <SelectValue placeholder="Choisir une catégorie">
+                  {selectedCategoryLabel}
+                </SelectValue>
+              </SelectTrigger>
+
+              <SelectContent>
+                <SelectItem value={NO_CATEGORY_VALUE}>
+                  Sans catégorie
+                </SelectItem>
+
+                {stockCategoryOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+
+                <SelectItem value={OTHER_CATEGORY_VALUE}>
+                  Autre — saisir une catégorie
+                </SelectItem>
+              </SelectContent>
+            </Select>
+
+            {isCustomCategory && (
+              <div className="space-y-2 pt-1">
+                <label
+                  htmlFor="stock-custom-category"
+                  className="text-sm font-medium"
+                >
+                  Catégorie personnalisée{" "}
+                  <span className="text-destructive">*</span>
+                </label>
+
+                <Controller
+                  control={control}
+                  name="category"
+                  render={({ field }) => (
+                    <Input
+                      {...field}
+                      id="stock-custom-category"
+                      value={
+                        field.value === OTHER_CATEGORY_VALUE
+                          ? ""
+                          : field.value ?? ""
+                      }
+                      autoComplete="off"
+                      maxLength={80}
+                      placeholder="Saisissez la catégorie"
+                      aria-invalid={Boolean(errors.category)}
+                      aria-describedby={
+                        errors.category
+                          ? "stock-category-error"
+                          : undefined
+                      }
+                      onChange={(event) => {
+                        const value = event.currentTarget.value;
+
+                        // Keep the custom field visible when emptied.
+                        field.onChange(
+                          value === ""
+                            ? OTHER_CATEGORY_VALUE
+                            : value,
+                        );
+
+                        if (value.trim()) {
+                          clearErrors("category");
+                        }
+                      }}
+                    />
+                  )}
+                />
+              </div>
+            )}
+
+            {errors.category && (
+              <p
+                id="stock-category-error"
+                className="text-sm text-destructive"
+                role="alert"
+              >
+                {errors.category.message}
+              </p>
+            )}
+          </div>
+
+          {/* Initial quantity */}
+          <div className="space-y-2">
+            <label
+              htmlFor="stock-initial-quantity"
+              className="text-sm font-medium"
+            >
+              Quantité initiale{" "}
+              <span className="text-destructive">*</span>
+            </label>
+
+            <Input
+              id="stock-initial-quantity"
+              type="number"
+              inputMode="numeric"
+              min={1}
+              step={1}
+              aria-invalid={Boolean(errors.initialQuantity)}
+              aria-describedby={
+                errors.initialQuantity
+                  ? "stock-quantity-error"
+                  : undefined
+              }
+              {...register("initialQuantity", {
+                valueAsNumber: true,
+              })}
+            />
+
+            {errors.initialQuantity && (
+              <p
+                id="stock-quantity-error"
+                className="text-sm text-destructive"
+                role="alert"
+              >
+                {errors.initialQuantity.message}
+              </p>
+            )}
+
+            <p className="text-xs text-muted-foreground">
+              Indiquez le nombre d'exemplaires présents au moment de la
+              création.
+            </p>
+          </div>
+
+          <DialogFooter className="gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => onOpenChange(false)}
+              disabled={isBusy}
+            >
+              Annuler
+            </Button>
+
+            <Button type="submit" disabled={isBusy}>
+              {isBusy ? "Ajout…" : "Ajouter l'article"}
+            </Button>
+          </DialogFooter>
+        </form>
       </DialogContent>
     </Dialog>
   );

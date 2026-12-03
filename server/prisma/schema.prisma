@@ -19,6 +19,11 @@ model User {
   updatedAt DateTime @updatedAt
 
   sessions Session[]
+
+  stockItemsCreated  StockItem[]      @relation("StockItemCreatedBy")
+  stockItemsUpdated  StockItem[]      @relation("StockItemUpdatedBy")
+  stockItemsArchived StockItem[]      @relation("StockItemArchivedBy")
+  stockItemEvents    StockItemEvent[] @relation("StockItemEventActor")
 }
 
 model Session {
@@ -36,4 +41,72 @@ model Session {
 
   @@index([userId])
   @@index([expiresAt])
+}
+
+model StockItem {
+  id        String  @id @default(uuid()) @db.Uuid
+  reference String  @unique @db.VarChar(64)
+  title     String  @db.VarChar(200)
+  category  String? @db.VarChar(80)
+  quantity  Int     @default(0)
+  coverUrl  String? @db.Text
+
+  // Holds the quantity that was active immediately before archiving.
+  // It is null for active articles and cleared after a successful restore.
+  archivedQuantity Int?
+
+  createdAt   DateTime @default(now())
+  createdById String   @db.Uuid
+  createdBy   User     @relation("StockItemCreatedBy", fields: [createdById], references: [id], onDelete: Restrict)
+
+  updatedAt   DateTime?
+  updatedById String?  @db.Uuid
+  updatedBy   User?    @relation("StockItemUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict)
+
+  archivedAt        DateTime?
+  archivedById      String?  @db.Uuid
+  archivedBy        User?    @relation("StockItemArchivedBy", fields: [archivedById], references: [id], onDelete: Restrict)
+  archiveReasonCode String?  @db.VarChar(64)
+  archiveReasonText String?  @db.VarChar(500)
+
+  events StockItemEvent[]
+
+  @@index([archivedAt, createdAt])
+  @@index([createdById])
+  @@index([updatedById])
+  @@index([archivedById])
+}
+
+model StockItemEvent {
+  id     String    @id @default(uuid()) @db.Uuid
+  itemId String    @db.Uuid
+  item   StockItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+
+  type    String @db.VarChar(32)
+  actorId String @db.Uuid
+  actor   User   @relation("StockItemEventActor", fields: [actorId], references: [id], onDelete: Restrict)
+
+  itemTitle     String  @db.VarChar(200)
+  itemReference String  @db.VarChar(64)
+  itemCategory  String? @db.VarChar(80)
+
+  quantityBefore Int?
+  quantityAfter  Int?
+  quantityDelta  Int?
+
+  referenceBefore String? @db.VarChar(64)
+  referenceAfter  String? @db.VarChar(64)
+  titleBefore     String? @db.VarChar(200)
+  titleAfter      String? @db.VarChar(200)
+  categoryBefore  String? @db.VarChar(80)
+  categoryAfter   String? @db.VarChar(80)
+
+  reasonCode String? @db.VarChar(64)
+  reasonText String? @db.VarChar(500)
+
+  createdAt DateTime @default(now())
+
+  @@index([itemId, createdAt])
+  @@index([actorId, createdAt])
+  @@index([type, createdAt])
 }

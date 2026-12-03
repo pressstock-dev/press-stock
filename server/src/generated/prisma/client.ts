@@ -51,3 +51,13 @@ export type User = Prisma.UserModel
  * 
  */
 export type Session = Prisma.SessionModel
+/**
+ * Model StockItem
+ * 
+ */
+export type StockItem = Prisma.StockItemModel
+/**
+ * Model StockItemEvent
+ * 
+ */
+export type StockItemEvent = Prisma.StockItemEventModel

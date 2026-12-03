@@ -10,16 +10,22 @@ export function ThemeToggle() {
   return (
     <Button
       type="button"
-      variant="ghost"
-      size="icon"
+      variant="outline"
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={isDark ? "Activer le thème clair" : "Activer le thème sombre"}
       title={isDark ? "Thème clair" : "Thème sombre"}
+      className={'w-full'}
     >
       {isDark ? (
-        <Sun className="size-4" aria-hidden="true" />
+        <span className="flex items-center gap-2">
+          Activer le thème clair
+          <Sun className="size-4" aria-hidden="true" />
+        </span>
       ) : (
-        <Moon className="size-4" aria-hidden="true" />
+        <span className="flex items-center gap-2">
+          Activer le thème sombre
+          <Moon className="size-4" aria-hidden="true" />
+        </span>
       )}
     </Button>
   );

@@ -47,7 +47,7 @@ export function StockItemActions({
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => onEditQuantity(item)}>
           <Pencil className="mr-2 size-4" />
-          Modifier la quantité
+          Modifier les données
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem

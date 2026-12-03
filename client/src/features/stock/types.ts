@@ -1,38 +1,18 @@
-export type StockEmployee = {
-  id: string;
-  firstName: string;
-  lastName: string | null;
-};
+import type {
+  ArchiveStockItemRequest,
+  CreateStockItemRequest,
+  StockActorSummary,
+  StockItem as SharedStockItem,
+} from "@anasnejmi/press-stock-contracts";
 
-export type StockItem = {
-  id: string;
-  reference: string;
-  title: string;
-  category: string;
-  quantity: number;
-  coverUrl: string | null;
-  coverTone: string;
-  createdAt: string;
-  createdBy: StockEmployee;
-  updatedAt?: string | null;
-  updatedBy?: StockEmployee | null;
-};
+/**
+ * The contract DTO is the source of truth. coverTone is only a backward-
+ * compatible presentation field for the existing cover/table component.
+ */
+export type StockItem = SharedStockItem & { coverTone?: string };
+export type StockEmployee = StockActorSummary;
 
-export type CreateStockItemValues = {
-  reference: string;
-  title: string;
-  category: string;
-  quantity: number;
-  employeeId: string;
-};
-
-export type UpdateStockQuantityValues = {
-  quantity: number;
-  employeeId: string;
-  reason: string;
-};
-
-export type ArchiveStockItemValues = {
-  employeeId: string;
-  reason: string;
-};
+// Compatibility aliases for any existing feature component that still imports
+// these names. They point to package types; they do not define new schemas.
+export type StockItemFormValues = CreateStockItemRequest;
+export type ArchiveStockItemFormValues = ArchiveStockItemRequest;

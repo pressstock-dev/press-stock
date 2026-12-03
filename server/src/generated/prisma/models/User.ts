@@ -207,6 +207,10 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
+  stockItemsCreated?: Prisma.StockItemListRelationFilter
+  stockItemsUpdated?: Prisma.StockItemListRelationFilter
+  stockItemsArchived?: Prisma.StockItemListRelationFilter
+  stockItemEvents?: Prisma.StockItemEventListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -219,6 +223,10 @@ export type UserOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   sessions?: Prisma.SessionOrderByRelationAggregateInput
+  stockItemsCreated?: Prisma.StockItemOrderByRelationAggregateInput
+  stockItemsUpdated?: Prisma.StockItemOrderByRelationAggregateInput
+  stockItemsArchived?: Prisma.StockItemOrderByRelationAggregateInput
+  stockItemEvents?: Prisma.StockItemEventOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -234,6 +242,10 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   sessions?: Prisma.SessionListRelationFilter
+  stockItemsCreated?: Prisma.StockItemListRelationFilter
+  stockItemsUpdated?: Prisma.StockItemListRelationFilter
+  stockItemsArchived?: Prisma.StockItemListRelationFilter
+  stockItemEvents?: Prisma.StockItemEventListRelationFilter
 }, "id" | "username">
 
 export type UserOrderByWithAggregationInput = {
@@ -274,6 +286,10 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -286,6 +302,10 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemUncheckedCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemUncheckedCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -298,6 +318,10 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -310,6 +334,10 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUncheckedUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -383,6 +411,11 @@ export type UserScalarRelationFilter = {
   isNot?: Prisma.UserWhereInput
 }
 
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -413,6 +446,66 @@ export type UserUpdateOneRequiredWithoutSessionsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSessionsInput, Prisma.UserUpdateWithoutSessionsInput>, Prisma.UserUncheckedUpdateWithoutSessionsInput>
 }
 
+export type UserCreateNestedOneWithoutStockItemsCreatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemsCreatedInput, Prisma.UserUncheckedCreateWithoutStockItemsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutStockItemsUpdatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemsUpdatedInput, Prisma.UserUncheckedCreateWithoutStockItemsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemsUpdatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutStockItemsArchivedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemsArchivedInput, Prisma.UserUncheckedCreateWithoutStockItemsArchivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemsArchivedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStockItemsCreatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemsCreatedInput, Prisma.UserUncheckedCreateWithoutStockItemsCreatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemsCreatedInput
+  upsert?: Prisma.UserUpsertWithoutStockItemsCreatedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockItemsCreatedInput, Prisma.UserUpdateWithoutStockItemsCreatedInput>, Prisma.UserUncheckedUpdateWithoutStockItemsCreatedInput>
+}
+
+export type UserUpdateOneWithoutStockItemsUpdatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemsUpdatedInput, Prisma.UserUncheckedCreateWithoutStockItemsUpdatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemsUpdatedInput
+  upsert?: Prisma.UserUpsertWithoutStockItemsUpdatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockItemsUpdatedInput, Prisma.UserUpdateWithoutStockItemsUpdatedInput>, Prisma.UserUncheckedUpdateWithoutStockItemsUpdatedInput>
+}
+
+export type UserUpdateOneWithoutStockItemsArchivedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemsArchivedInput, Prisma.UserUncheckedCreateWithoutStockItemsArchivedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemsArchivedInput
+  upsert?: Prisma.UserUpsertWithoutStockItemsArchivedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockItemsArchivedInput, Prisma.UserUpdateWithoutStockItemsArchivedInput>, Prisma.UserUncheckedUpdateWithoutStockItemsArchivedInput>
+}
+
+export type UserCreateNestedOneWithoutStockItemEventsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemEventsInput, Prisma.UserUncheckedCreateWithoutStockItemEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutStockItemEventsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutStockItemEventsInput, Prisma.UserUncheckedCreateWithoutStockItemEventsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutStockItemEventsInput
+  upsert?: Prisma.UserUpsertWithoutStockItemEventsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutStockItemEventsInput, Prisma.UserUpdateWithoutStockItemEventsInput>, Prisma.UserUncheckedUpdateWithoutStockItemEventsInput>
+}
+
 export type UserCreateWithoutSessionsInput = {
   id?: string
   username: string
@@ -422,6 +515,10 @@ export type UserCreateWithoutSessionsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  stockItemsCreated?: Prisma.StockItemCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateWithoutSessionsInput = {
@@ -433,6 +530,10 @@ export type UserUncheckedCreateWithoutSessionsInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  stockItemsCreated?: Prisma.StockItemUncheckedCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemUncheckedCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserCreateOrConnectWithoutSessionsInput = {
@@ -460,6 +561,10 @@ export type UserUpdateWithoutSessionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockItemsCreated?: Prisma.StockItemUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSessionsInput = {
@@ -471,6 +576,314 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  stockItemsCreated?: Prisma.StockItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUncheckedUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutStockItemsCreatedInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  stockItemsUpdated?: Prisma.StockItemCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutStockItemsCreatedInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemUncheckedCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutStockItemsCreatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemsCreatedInput, Prisma.UserUncheckedCreateWithoutStockItemsCreatedInput>
+}
+
+export type UserCreateWithoutStockItemsUpdatedInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemCreateNestedManyWithoutCreatedByInput
+  stockItemsArchived?: Prisma.StockItemCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutStockItemsUpdatedInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemUncheckedCreateNestedManyWithoutCreatedByInput
+  stockItemsArchived?: Prisma.StockItemUncheckedCreateNestedManyWithoutArchivedByInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutStockItemsUpdatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemsUpdatedInput, Prisma.UserUncheckedCreateWithoutStockItemsUpdatedInput>
+}
+
+export type UserCreateWithoutStockItemsArchivedInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemCreateNestedManyWithoutUpdatedByInput
+  stockItemEvents?: Prisma.StockItemEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutStockItemsArchivedInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemUncheckedCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedCreateNestedManyWithoutUpdatedByInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutStockItemsArchivedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemsArchivedInput, Prisma.UserUncheckedCreateWithoutStockItemsArchivedInput>
+}
+
+export type UserUpsertWithoutStockItemsCreatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStockItemsCreatedInput, Prisma.UserUncheckedUpdateWithoutStockItemsCreatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemsCreatedInput, Prisma.UserUncheckedCreateWithoutStockItemsCreatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStockItemsCreatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStockItemsCreatedInput, Prisma.UserUncheckedUpdateWithoutStockItemsCreatedInput>
+}
+
+export type UserUpdateWithoutStockItemsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  stockItemsUpdated?: Prisma.StockItemUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStockItemsCreatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUncheckedUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutStockItemsUpdatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStockItemsUpdatedInput, Prisma.UserUncheckedUpdateWithoutStockItemsUpdatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemsUpdatedInput, Prisma.UserUncheckedCreateWithoutStockItemsUpdatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStockItemsUpdatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStockItemsUpdatedInput, Prisma.UserUncheckedUpdateWithoutStockItemsUpdatedInput>
+}
+
+export type UserUpdateWithoutStockItemsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUpdateManyWithoutCreatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStockItemsUpdatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUncheckedUpdateManyWithoutArchivedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutStockItemsArchivedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStockItemsArchivedInput, Prisma.UserUncheckedUpdateWithoutStockItemsArchivedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemsArchivedInput, Prisma.UserUncheckedCreateWithoutStockItemsArchivedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStockItemsArchivedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStockItemsArchivedInput, Prisma.UserUncheckedUpdateWithoutStockItemsArchivedInput>
+}
+
+export type UserUpdateWithoutStockItemsArchivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUpdateManyWithoutUpdatedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStockItemsArchivedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedUpdateManyWithoutUpdatedByNestedInput
+  stockItemEvents?: Prisma.StockItemEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutStockItemEventsInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemCreateNestedManyWithoutArchivedByInput
+}
+
+export type UserUncheckedCreateWithoutStockItemEventsInput = {
+  id?: string
+  username: string
+  firstName: string
+  lastName?: string | null
+  passwordHash: string
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  sessions?: Prisma.SessionUncheckedCreateNestedManyWithoutUserInput
+  stockItemsCreated?: Prisma.StockItemUncheckedCreateNestedManyWithoutCreatedByInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedCreateNestedManyWithoutUpdatedByInput
+  stockItemsArchived?: Prisma.StockItemUncheckedCreateNestedManyWithoutArchivedByInput
+}
+
+export type UserCreateOrConnectWithoutStockItemEventsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemEventsInput, Prisma.UserUncheckedCreateWithoutStockItemEventsInput>
+}
+
+export type UserUpsertWithoutStockItemEventsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutStockItemEventsInput, Prisma.UserUncheckedUpdateWithoutStockItemEventsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutStockItemEventsInput, Prisma.UserUncheckedCreateWithoutStockItemEventsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutStockItemEventsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutStockItemEventsInput, Prisma.UserUncheckedUpdateWithoutStockItemEventsInput>
+}
+
+export type UserUpdateWithoutStockItemEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUpdateManyWithoutArchivedByNestedInput
+}
+
+export type UserUncheckedUpdateWithoutStockItemEventsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sessions?: Prisma.SessionUncheckedUpdateManyWithoutUserNestedInput
+  stockItemsCreated?: Prisma.StockItemUncheckedUpdateManyWithoutCreatedByNestedInput
+  stockItemsUpdated?: Prisma.StockItemUncheckedUpdateManyWithoutUpdatedByNestedInput
+  stockItemsArchived?: Prisma.StockItemUncheckedUpdateManyWithoutArchivedByNestedInput
 }
 
 
@@ -480,10 +893,18 @@ export type UserUncheckedUpdateWithoutSessionsInput = {
 
 export type UserCountOutputType = {
   sessions: number
+  stockItemsCreated: number
+  stockItemsUpdated: number
+  stockItemsArchived: number
+  stockItemEvents: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | UserCountOutputTypeCountSessionsArgs
+  stockItemsCreated?: boolean | UserCountOutputTypeCountStockItemsCreatedArgs
+  stockItemsUpdated?: boolean | UserCountOutputTypeCountStockItemsUpdatedArgs
+  stockItemsArchived?: boolean | UserCountOutputTypeCountStockItemsArchivedArgs
+  stockItemEvents?: boolean | UserCountOutputTypeCountStockItemEventsArgs
 }
 
 /**
@@ -503,6 +924,34 @@ export type UserCountOutputTypeCountSessionsArgs<ExtArgs extends runtime.Types.E
   where?: Prisma.SessionWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStockItemsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStockItemsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStockItemsArchivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockItemWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountStockItemEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.StockItemEventWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -514,6 +963,10 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   createdAt?: boolean
   updatedAt?: boolean
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  stockItemsCreated?: boolean | Prisma.User$stockItemsCreatedArgs<ExtArgs>
+  stockItemsUpdated?: boolean | Prisma.User$stockItemsUpdatedArgs<ExtArgs>
+  stockItemsArchived?: boolean | Prisma.User$stockItemsArchivedArgs<ExtArgs>
+  stockItemEvents?: boolean | Prisma.User$stockItemEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -553,6 +1006,10 @@ export type UserSelectScalar = {
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "firstName" | "lastName" | "passwordHash" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   sessions?: boolean | Prisma.User$sessionsArgs<ExtArgs>
+  stockItemsCreated?: boolean | Prisma.User$stockItemsCreatedArgs<ExtArgs>
+  stockItemsUpdated?: boolean | Prisma.User$stockItemsUpdatedArgs<ExtArgs>
+  stockItemsArchived?: boolean | Prisma.User$stockItemsArchivedArgs<ExtArgs>
+  stockItemEvents?: boolean | Prisma.User$stockItemEventsArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -562,6 +1019,10 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     sessions: Prisma.$SessionPayload<ExtArgs>[]
+    stockItemsCreated: Prisma.$StockItemPayload<ExtArgs>[]
+    stockItemsUpdated: Prisma.$StockItemPayload<ExtArgs>[]
+    stockItemsArchived: Prisma.$StockItemPayload<ExtArgs>[]
+    stockItemEvents: Prisma.$StockItemEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -967,6 +1428,10 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   sessions<T extends Prisma.User$sessionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sessionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SessionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockItemsCreated<T extends Prisma.User$stockItemsCreatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockItemsCreatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockItemsUpdated<T extends Prisma.User$stockItemsUpdatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockItemsUpdatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockItemsArchived<T extends Prisma.User$stockItemsArchivedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockItemsArchivedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  stockItemEvents<T extends Prisma.User$stockItemEventsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$stockItemEventsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StockItemEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1418,6 +1883,102 @@ export type User$sessionsArgs<ExtArgs extends runtime.Types.Extensions.InternalA
   take?: number
   skip?: number
   distinct?: Prisma.SessionScalarFieldEnum | Prisma.SessionScalarFieldEnum[]
+}
+
+/**
+ * User.stockItemsCreated
+ */
+export type User$stockItemsCreatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockItem
+   */
+  select?: Prisma.StockItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockItem
+   */
+  omit?: Prisma.StockItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockItemInclude<ExtArgs> | null
+  where?: Prisma.StockItemWhereInput
+  orderBy?: Prisma.StockItemOrderByWithRelationInput | Prisma.StockItemOrderByWithRelationInput[]
+  cursor?: Prisma.StockItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockItemScalarFieldEnum | Prisma.StockItemScalarFieldEnum[]
+}
+
+/**
+ * User.stockItemsUpdated
+ */
+export type User$stockItemsUpdatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockItem
+   */
+  select?: Prisma.StockItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockItem
+   */
+  omit?: Prisma.StockItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockItemInclude<ExtArgs> | null
+  where?: Prisma.StockItemWhereInput
+  orderBy?: Prisma.StockItemOrderByWithRelationInput | Prisma.StockItemOrderByWithRelationInput[]
+  cursor?: Prisma.StockItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockItemScalarFieldEnum | Prisma.StockItemScalarFieldEnum[]
+}
+
+/**
+ * User.stockItemsArchived
+ */
+export type User$stockItemsArchivedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockItem
+   */
+  select?: Prisma.StockItemSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockItem
+   */
+  omit?: Prisma.StockItemOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockItemInclude<ExtArgs> | null
+  where?: Prisma.StockItemWhereInput
+  orderBy?: Prisma.StockItemOrderByWithRelationInput | Prisma.StockItemOrderByWithRelationInput[]
+  cursor?: Prisma.StockItemWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockItemScalarFieldEnum | Prisma.StockItemScalarFieldEnum[]
+}
+
+/**
+ * User.stockItemEvents
+ */
+export type User$stockItemEventsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the StockItemEvent
+   */
+  select?: Prisma.StockItemEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the StockItemEvent
+   */
+  omit?: Prisma.StockItemEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.StockItemEventInclude<ExtArgs> | null
+  where?: Prisma.StockItemEventWhereInput
+  orderBy?: Prisma.StockItemEventOrderByWithRelationInput | Prisma.StockItemEventOrderByWithRelationInput[]
+  cursor?: Prisma.StockItemEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.StockItemEventScalarFieldEnum | Prisma.StockItemEventScalarFieldEnum[]
 }
 
 /**

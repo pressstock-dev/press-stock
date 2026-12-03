@@ -52,7 +52,9 @@ export const AnyNull = runtime.AnyNull
 
 export const ModelName = {
   User: 'User',
-  Session: 'Session'
+  Session: 'Session',
+  StockItem: 'StockItem',
+  StockItemEvent: 'StockItemEvent'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -96,6 +98,52 @@ export const SessionScalarFieldEnum = {
 } as const
 
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
+
+
+export const StockItemScalarFieldEnum = {
+  id: 'id',
+  reference: 'reference',
+  title: 'title',
+  category: 'category',
+  quantity: 'quantity',
+  coverUrl: 'coverUrl',
+  archivedQuantity: 'archivedQuantity',
+  createdAt: 'createdAt',
+  createdById: 'createdById',
+  updatedAt: 'updatedAt',
+  updatedById: 'updatedById',
+  archivedAt: 'archivedAt',
+  archivedById: 'archivedById',
+  archiveReasonCode: 'archiveReasonCode',
+  archiveReasonText: 'archiveReasonText'
+} as const
+
+export type StockItemScalarFieldEnum = (typeof StockItemScalarFieldEnum)[keyof typeof StockItemScalarFieldEnum]
+
+
+export const StockItemEventScalarFieldEnum = {
+  id: 'id',
+  itemId: 'itemId',
+  type: 'type',
+  actorId: 'actorId',
+  itemTitle: 'itemTitle',
+  itemReference: 'itemReference',
+  itemCategory: 'itemCategory',
+  quantityBefore: 'quantityBefore',
+  quantityAfter: 'quantityAfter',
+  quantityDelta: 'quantityDelta',
+  referenceBefore: 'referenceBefore',
+  referenceAfter: 'referenceAfter',
+  titleBefore: 'titleBefore',
+  titleAfter: 'titleAfter',
+  categoryBefore: 'categoryBefore',
+  categoryAfter: 'categoryAfter',
+  reasonCode: 'reasonCode',
+  reasonText: 'reasonText',
+  createdAt: 'createdAt'
+} as const
+
+export type StockItemEventScalarFieldEnum = (typeof StockItemEventScalarFieldEnum)[keyof typeof StockItemEventScalarFieldEnum]
 
 
 export const SortOrder = {

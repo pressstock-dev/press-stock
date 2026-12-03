@@ -7,12 +7,14 @@ import RootLayout from "@/layouts/root-layout";
 import DashboardLayout from "@/layouts/dashboard-layout";
 
 import LoginPage from "@/pages/login/page";
-import DashboardPage from "@/pages/dashboard/page";
 import NotFoundPage from "@/pages/not-found-page";
 import RootErrorBoundary from "@/pages/root-error-boundary";
 
 import { guestRouteLoader } from "@/router/loaders/guest-route-loader";
 import { protectedRouteLoader } from "@/router/loaders/protected-route-loader";
+import StockPage from "@/pages/dashboard/stock-page";
+import ArchivePage from "@/pages/dashboard/archive-page";
+import HistoryPage from "@/pages/dashboard/history-page";
 
 export const router = createBrowserRouter([
   {
@@ -36,7 +38,15 @@ export const router = createBrowserRouter([
         children: [
           {
             index: true,
-            Component: DashboardPage,
+            Component: StockPage,
+          },
+          {
+            path: "archive",
+            Component: ArchivePage,
+          },
+          {
+            path: "history",
+            Component: HistoryPage,
           },
         ],
       },
